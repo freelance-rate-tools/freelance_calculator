@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copywriter Hourly Rate Calculator (2026) – Freelance Writing & Per-Word Rates</title>
+    <meta name="description" content="Free Copywriter Hourly Rate Calculator. Calculate your freelance writing rate per hour, per word, and per project for SEO articles, sales pages, and email copy.">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f4f7f6; color: #1a202c; margin: 0; padding: 0; }
+        nav { background-color: #111827; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        nav a { color: #e5e7eb; text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 10px; border-radius: 6px; }
+        nav a:hover, nav a.active { background-color: #2563eb; color: #ffffff; }
+        .wrapper { padding: 20px; display: flex; justify-content: center; }
+        .container { background: #ffffff; max-width: 680px; width: 100%; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        h1 { font-size: 26px; margin-top: 0; margin-bottom: 10px; color: #111827; }
+        p.subtitle { color: #4b5563; font-size: 15px; margin-bottom: 25px; line-height: 1.5; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+        input { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        input:focus { outline: none; border-color: #2563eb; }
+        button.primary-btn { width: 100%; padding: 14px; background-color: #2563eb; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button.primary-btn:hover { background-color: #1d4ed8; }
+        .result-box { margin-top: 25px; padding: 20px; background-color: #eff6ff; border-left: 5px solid #2563eb; border-radius: 8px; display: none; }
+        .rate-number { font-size: 38px; font-weight: 800; color: #1e40af; margin: 5px 0; }
+        .details { font-size: 14px; color: #374151; margin-top: 10px; line-height: 1.7; }
+        .section { margin-top: 35px; border-top: 1px solid #e5e7eb; padding-top: 22px; }
+        h2 { font-size: 19px; color: #111827; margin-bottom: 12px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+        th { background-color: #f9fafb; font-weight: 600; }
+        .faq p { font-size: 14px; color: #4b5563; line-height: 1.6; }
+        footer { text-align: center; font-size: 13px; color: #6b7280; padding: 25px 15px; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html">General Calculator</a>
+    <a href="graphic-designer.html">Graphic Designer</a>
+    <a href="web-developer.html">Web Developer</a>
+    <a href="video-editor.html">Video Editor</a>
+    <a href="copywriter.html" class="active">Copywriter</a>
+</nav>
+<div class="wrapper">
+    <div class="container">
+        <h1>Copywriter Hourly Rate Calculator</h1>
+        <p class="subtitle">Determine your ideal hourly, per-word, and per-project copywriting rate, including research, outlining, editing, and SEO software costs.</p>
+        <div class="form-group">
+            <label for="targetIncome">Desired Annual Net Income ($ USD)</label>
+            <input type="number" id="targetIncome" value="95000" min="1000">
+        </div>
+        <div class="form-group">
+            <label for="expenses">Annual Writing Expenses ($ USD – Grammarly, SEO tools, website, laptop)</label>
+            <input type="number" id="expenses" value="2500" min="0">
+        </div>
+        <div class="form-group">
+            <label for="billableHours">Billable Writing & Research Hours Per Week (Usually 25 hrs)</label>
+            <input type="number" id="billableHours" value="25" min="1" max="100">
+        </div>
+        <div class="form-group">
+            <label for="weeksOff">Weeks Off Per Year (Vacation, holidays, sick days)</label>
+            <input type="number" id="weeksOff" value="4" min="0" max="50">
+        </div>
+        <button class="primary-btn" onclick="calculateRate()">Calculate Copywriter Rate</button>
+        <div class="result-box" id="resultBox">
+            <div>Your Minimum Copywriting Rate:</div>
+            <div class="rate-number" id="hourlyResult">$0/hr</div>
+            <div class="details" id="breakdownDetails"></div>
+        </div>
+        <div class="section">
+            <h2>Average Freelance Copywriting Rates (US Market)</h2>
+            <table>
+                <thead><tr><th>Copywriting Type</th><th>Hourly Equivalent</th><th>Per-Word / Project Benchmark</th></tr></thead>
+                <tbody>
+                    <tr><td>SEO Blog Posts & Articles</td><td>$50 – $90 / hr</td><td>$0.15 – $0.50 / word</td></tr>
+                    <tr><td>Email Marketing Sequences</td><td>$75 – $130 / hr</td><td>$150 – $400 / email</td></tr>
+                    <tr><td>Landing Pages & Sales Copy</td><td>$100 – $200+ / hr</td><td>$1,000 – $5,000+ / page</td></tr>
+                    <tr><td>Technical & B2B Whitepapers</td><td>$90 – $160 / hr</td><td>$1,500 – $4,500 / paper</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="section faq">
+            <h2>How do you convert an hourly rate into a per-word rate?</h2>
+            <p>If your target rate is $80/hour and it takes you 4 hours (including research and editing) to write a 1,500-word article, you need $320 for that piece—which equals roughly $0.21 per word.</p>
+        </div>
+    </div>
+</div>
+<footer>© 2026 FreelanceRateCalc – Free Financial Tools for Independent Professionals.</footer>
+<script>
+    function calculateRate() {
+        const income = parseFloat(document.getElementById('targetIncome').value) || 0;
+        const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+        const hoursPerWeek = parseFloat(document.getElementById('billableHours').value) || 1;
+        const weeksOff = parseFloat(document.getElementById('weeksOff').value) || 0;
+        const workingWeeks = Math.max(1, 52 - weeksOff);
+        const totalBillableHours = workingWeeks * hoursPerWeek;
+        const totalRevenueNeeded = income + expenses;
+        const hourlyRate = totalRevenueNeeded / totalBillableHours;
+        const articlePrice = hourlyRate * 4;
+        document.getElementById('hourlyResult').innerText = '$' + hourlyRate.toFixed(2) + ' / hr';
+        document.getElementById('breakdownDetails').innerHTML = 
+            `• <strong>1,500-Word Article (4 hrs):</strong> $${articlePrice.toFixed(0)} (~$${(articlePrice/1500).toFixed(2)}/word)<br>` +
+            `• <strong>Recommended Day Rate (8 hrs):</strong> $${(hourlyRate * 8).toFixed(0)}/day<br>` +
+            `• <strong>Total Annual Revenue Needed:</strong> $${totalRevenueNeeded.toLocaleString()}/year`;
+        document.getElementById('resultBox').style.display = 'block';
+    }
+</script>
+</body>
+</html>
