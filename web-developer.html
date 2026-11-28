@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Developer Hourly Rate Calculator (2026) – Freelance Coding Rates</title>
+    <meta name="description" content="Free Web Developer Hourly Rate Calculator. Calculate your freelance coding rate for frontend, backend, full-stack, and WordPress/Shopify projects.">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #1a202c;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background-color: #111827;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+        nav a:hover, nav a.active {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .wrapper {
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background: #ffffff;
+            max-width: 680px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        h1 {
+            font-size: 26px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+        p.subtitle {
+            color: #4b5563;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        button.primary-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button.primary-btn:hover {
+            background-color: #1d4ed8;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #eff6ff;
+            border-left: 5px solid #2563eb;
+            border-radius: 8px;
+            display: none;
+        }
+        .rate-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: #1e40af;
+            margin: 5px 0;
+        }
+        .details {
+            font-size: 14px;
+            color: #374151;
+            margin-top: 10px;
+            line-height: 1.7;
+        }
+        .section {
+            margin-top: 35px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 22px;
+        }
+        h2 {
+            font-size: 19px;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+        .faq p {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            padding: 25px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">General Calculator</a>
+    <a href="graphic-designer.html">Graphic Designer</a>
+    <a href="web-developer.html" class="active">Web Developer</a>
+    <a href="video-editor.html">Video Editor</a>
+    <a href="copywriter.html">Copywriter</a>
+</nav>
+
+<div class="wrapper">
+    <div class="container">
+        <h1>Web Developer Hourly Rate Calculator</h1>
+        <p class="subtitle">Calculate your target freelance web development rate, accounting for hosting, cloud servers, AI coding tools, and non-billable debugging or client meetings.</p>
+
+        <div class="form-group">
+            <label for="targetIncome">Desired Annual Net Income ($ USD)</label>
+            <input type="number" id="targetIncome" value="125000" min="1000">
+        </div>
+
+        <div class="form-group">
+            <label for="expenses">Annual Tech Expenses ($ USD – AWS/Vercel, GitHub, AI tools, hardware)</label>
+            <input type="number" id="expenses" value="4500" min="0">
+        </div>
+
+        <div class="form-group">
+            <label for="billableHours">Billable Coding Hours Per Week (Usually 25–30 hrs)</label>
+            <input type="number" id="billableHours" value="28" min="1" max="100">
+        </div>
+
+        <div class="form-group">
+            <label for="weeksOff">Weeks Off Per Year (Vacation, holidays, sick days)</label>
+            <input type="number" id="weeksOff" value="4" min="0" max="50">
+        </div>
+
+        <button class="primary-btn" onclick="calculateRate()">Calculate Developer Rate</button>
+
+        <div class="result-box" id="resultBox">
+            <div>Your Minimum Web Developer Rate:</div>
+            <div class="rate-number" id="hourlyResult">$0/hr</div>
+            <div class="details" id="breakdownDetails"></div>
+        </div>
+
+        <div class="section">
+            <h2>Average Web Developer Rates by Tech Stack (US Market)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Development Specialty</th>
+                        <th>Mid-Level (2–4 yrs)</th>
+                        <th>Senior / Full-Stack</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Full-Stack (React, Node.js, Next.js)</td>
+                        <td>$75 – $110 / hr</td>
+                        <td>$120 – $180+ / hr</td>
+                    </tr>
+                    <tr>
+                        <td>WordPress / Webflow / Shopify</td>
+                        <td>$50 – $85 / hr</td>
+                        <td>$90 – $140 / hr</td>
+                    </tr>
+                    <tr>
+                        <td>Mobile App Dev (iOS / Android)</td>
+                        <td>$80 – $115 / hr</td>
+                        <td>$125 – $190 / hr</td>
+                    </tr>
+                    <tr>
+                        <td>AI Integration & Automation</td>
+                        <td>$85 – $130 / hr</td>
+                        <td>$140 – $220 / hr</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section faq">
+            <h2>How should freelance developers price fixed-scope websites?</h2>
+            <p>Never quote a fixed price based on ideal coding hours alone. Always calculate your baseline hourly rate first, estimate total development hours, and add a 25% buffer for unexpected bugs, third-party API issues, and deployment testing.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 FreelanceRateCalc – Free Financial Tools for Independent Professionals.
+</footer>
+
+<script>
+    function calculateRate() {
+        const income = parseFloat(document.getElementById('targetIncome').value) || 0;
+        const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+        const hoursPerWeek = parseFloat(document.getElementById('billableHours').value) || 1;
+        const weeksOff = parseFloat(document.getElementById('weeksOff').value) || 0;
+
+        const workingWeeks = Math.max(1, 52 - weeksOff);
+        const totalBillableHours = workingWeeks * hoursPerWeek;
+        const totalRevenueNeeded = income + expenses;
+        const hourlyRate = totalRevenueNeeded / totalBillableHours;
+        const sprintRate = hourlyRate * 30;
+
+        document.getElementById('hourlyResult').innerText = '$' + hourlyRate.toFixed(2) + ' / hr';
+        document.getElementById('breakdownDetails').innerHTML = 
+            `• <strong>Weekly Retainer (30 billable hrs):</strong> $${sprintRate.toFixed(0)}/week<br>` +
+            `• <strong>Recommended Day Rate (8 hrs):</strong> $${(hourlyRate * 8).toFixed(0)}/day<br>` +
+            `• <strong>Total Annual Revenue Needed:</strong> $${totalRevenueNeeded.toLocaleString()}/year<br>` +
+            `• <strong>Total Billable Hours:</strong> ${totalBillableHours.toLocaleString()} hours/year`;
+        
+        document.getElementById('resultBox').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
